@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "aem": {
+      "type": "http",
+      "url": "https://mcp.adobeaemcloud.com/adobe/mcp/aem"
+    }
+  }
+}

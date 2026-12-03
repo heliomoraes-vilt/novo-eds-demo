@@ -19,4 +19,7 @@ Edge Delivery Services. Read a block first. Omissions are in the repo or known.
 - Merging `main` ships code; content publishes separately.
 - A PR without a `{branch}--{repo}--{owner}.aem.page/{path}` link is rejected.
 - All committed files are served. Use `.hlxignore`.
-- Skills: `/plugin marketplace add adobe/skills`, then `aem-edge-delivery-services` (24 skills, incl. `docs-search`).
+- Plugins, hooks and MCP servers are declared in `.claude/settings.json` and `.mcp.json`. Setup and use: `docs/migracao/tooling-ia.md`.
+
+## Migration
+- Porting a component, page or template from the AEM SPA portal (`new-portal`): read `docs/migracao/arquitetura.md` first.
