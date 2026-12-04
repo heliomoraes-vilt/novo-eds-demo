@@ -1,0 +1,274 @@
+/*
+ * Design system do portal Insper: tokens.
+ *
+ * Fonte de verdade de cores, fontes, espaçamentos, raios, sombras, camadas e movimento
+ * dos blocos portados do new-portal. Os valores foram medidos no código do portal; a
+ * origem de cada um e as regras de uso estão em docs/design-system/README.md.
+ *
+ * Duas camadas:
+ *   1. primitivos: a escala crua. Medidas levam no nome o valor em px a 100%
+ *      (--space-16 = 1rem), para casar com as medidas de PROD;
+ *   2. semânticos: o papel (--color-text-muted, --type-body-md, --grid-margin).
+ * Blocos usam os semânticos; um primitivo só quando nenhum papel serve.
+ *
+ * Medidas em rem acompanham o A-/A+ (scripts/prefs.js) e a fonte do leitor. Bordas
+ * finas e sombras ficam em px. Breakpoints não cabem em custom properties: ver o fim.
+ */
+
+:root {
+  /* ---------- cor: primitivos ---------- */
+  --color-white: #fff;
+  --color-black: #000;
+
+  /* cinza neutro */
+  --color-gray-100: #f2f2f2;
+  --color-gray-150: #eaeaea;
+  --color-gray-200: #e5e5e5;
+  --color-gray-250: #dedede;
+  --color-gray-300: #d9d9d9;
+  --color-gray-350: #ccc;
+  --color-gray-400: #ababab;
+  --color-gray-500: #808080;
+  --color-gray-600: #5b5b5b;
+  --color-gray-700: #3f3f3f;
+  --color-gray-800: #333;
+  --color-gray-900: #1d1d1b;
+  --color-gray-950: #161616;
+
+  /* cinza azulado */
+  --color-slate-100: #eaeced;
+  --color-slate-300: #aab3b9;
+  --color-slate-400: #8e98a0;
+  --color-slate-500: #6c7880;
+  --color-slate-600: #4d585f;
+  --color-slate-700: #3a3a41;
+  --color-slate-800: #242429;
+  --color-navy-700: #28353b;
+  --color-navy-800: #172024;
+  --color-navy-900: #101e25;
+  --color-navy-950: #090e12;
+
+  /* vermelho da marca */
+  --color-red-500: #e50505;
+  --color-red-600: #c7321f;
+  --color-red-700: #b50000;
+  --color-red-800: #b11e11;
+
+  /* paleta autorável (fundo de botões e cards), cada cor com o seu hover */
+  --color-green-400: #3acc9f;
+  --color-green-600: #37a37c;
+  --color-yellow-400: #fc0;
+  --color-yellow-500: #f8b300;
+  --color-pink-400: #f47dcd;
+  --color-pink-500: #ef5db9;
+  --color-violet-700: #730d9f;
+  --color-violet-800: #530781;
+
+  /* ---------- cor: semânticos ---------- */
+  --color-text: var(--color-black);
+  --color-text-heading: var(--color-gray-900);
+  --color-text-muted: var(--color-slate-500);
+  --color-text-highlight: var(--color-red-600);
+  --color-text-inverse: var(--color-white);
+  --color-background: var(--color-white);
+  --color-surface: var(--color-gray-100);
+  --color-surface-inverse: var(--color-navy-900);
+  --color-border: var(--color-gray-350);
+  --color-border-strong: var(--color-gray-400);
+  --color-border-subtle: var(--color-gray-100);
+  --color-brand: var(--color-red-500);
+  --color-brand-hover: var(--color-red-700);
+  --color-link: var(--color-red-500);
+  --color-link-hover: var(--color-red-700);
+  --color-icon: var(--color-slate-500);
+  --color-focus: var(--color-red-500);
+  --color-overlay: rgb(0 0 0 / 60%);
+
+  /* ---------- fonte ---------- */
+
+  /* GT Ultra Fine e Acumin têm licença comercial: os arquivos não entram no repo e o
+     fallback assume até a licença para a web ser confirmada. */
+  --font-family-sans: inter, inter-fallback, sans-serif;
+  --font-family-display: "GT Ultra Fine", "Playfair Display", georgia, serif;
+  --font-family-condensed: "Acumin Pro ExtraCondensed", roboto-condensed, roboto-condensed-fallback, sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-size-10: 0.625rem;
+  --font-size-11: 0.6875rem;
+  --font-size-12: 0.75rem;
+  --font-size-13: 0.8125rem;
+  --font-size-14: 0.875rem;
+  --font-size-16: 1rem;
+  --font-size-18: 1.125rem;
+  --font-size-20: 1.25rem;
+  --font-size-24: 1.5rem;
+  --font-size-28: 1.75rem;
+  --font-size-32: 2rem;
+  --font-size-36: 2.25rem;
+  --font-size-40: 2.5rem;
+  --font-size-44: 2.75rem;
+  --font-size-48: 3rem;
+  --font-size-56: 3.5rem;
+  --line-height-none: 1;
+  --line-height-tight: 1.2;
+  --line-height-snug: 1.3;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.625;
+  --letter-spacing-tight: -0.02em;
+  --letter-spacing-normal: 0;
+  --letter-spacing-wide: 0.03em;
+
+  /* estilos de texto, para usar como `font: var(--type-body-md)` */
+  --type-display-2xl: var(--font-weight-bold) var(--font-size-56) / var(--line-height-none) var(--font-family-display);
+  --type-display-xl: var(--font-weight-bold) var(--font-size-48) / var(--line-height-none) var(--font-family-display);
+  --type-display-lg: var(--font-weight-bold) var(--font-size-40) / var(--line-height-none) var(--font-family-display);
+  --type-display-md: var(--font-weight-bold) var(--font-size-36) / var(--line-height-none) var(--font-family-display);
+  --type-display-sm: var(--font-weight-bold) var(--font-size-32) / var(--line-height-none) var(--font-family-display);
+  --type-display-tracking: var(--letter-spacing-tight);
+  --type-kicker: var(--font-weight-bold) var(--font-size-16) / var(--line-height-none) var(--font-family-condensed);
+  --type-heading: var(--font-weight-bold) var(--font-size-18) / calc(28 / 18) var(--font-family-sans);
+  --type-lead: var(--font-weight-regular) var(--font-size-20) / var(--line-height-normal) var(--font-family-sans);
+  --type-body-lg: var(--font-weight-regular) var(--font-size-18) / var(--line-height-relaxed) var(--font-family-sans);
+  --type-body-md: var(--font-weight-regular) var(--font-size-16) / var(--line-height-normal) var(--font-family-sans);
+  --type-body-sm: var(--font-weight-regular) var(--font-size-14) / calc(22 / 14) var(--font-family-sans);
+  --type-label: var(--font-weight-bold) var(--font-size-14) / calc(17 / 14) var(--font-family-sans);
+  --type-caption: var(--font-weight-regular) var(--font-size-12) / calc(22 / 12) var(--font-family-sans);
+
+  /* ---------- espaçamento ---------- */
+
+  /* primitivos: cobrem 87% dos espaçamentos do portal */
+  --space-0: 0;
+  --space-2: 0.125rem;
+  --space-4: 0.25rem;
+  --space-5: 0.3125rem;
+  --space-6: 0.375rem;
+  --space-8: 0.5rem;
+  --space-10: 0.625rem;
+  --space-12: 0.75rem;
+  --space-14: 0.875rem;
+  --space-15: 0.9375rem;
+  --space-16: 1rem;
+  --space-20: 1.25rem;
+  --space-24: 1.5rem;
+  --space-25: 1.5625rem;
+  --space-30: 1.875rem;
+  --space-32: 2rem;
+  --space-40: 2.5rem;
+  --space-48: 3rem;
+  --space-64: 4rem;
+  --space-96: 6rem;
+
+  /* semânticos: a grade de 4px, preferida em layout novo */
+  --space-2xs: var(--space-4);
+  --space-xs: var(--space-8);
+  --space-sm: var(--space-12);
+  --space-md: var(--space-16);
+  --space-lg: var(--space-24);
+  --space-xl: var(--space-32);
+  --space-2xl: var(--space-48);
+  --space-3xl: var(--space-64);
+  --space-4xl: var(--space-96);
+
+  /* grade do portal: 1512px de largura máxima, margem e gutter por faixa (ver @media) */
+  --grid-max-width: 94.5rem;
+  --grid-margin: var(--space-24);
+  --grid-gutter: var(--space-16);
+
+  /* ---------- forma ---------- */
+  --radius-2: 0.125rem;
+  --radius-5: 0.3125rem;
+  --radius-10: 0.625rem;
+  --radius-25: 1.5625rem;
+  --radius-pill: 999px;
+  --radius-circle: 50%;
+  --border-width-thin: 1px;
+  --border-width-thick: 2px;
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+  --shadow-sm: 0 2px 4px rgb(0 0 0 / 10%);
+  --shadow-md: 0 2px 6px rgb(0 0 0 / 25%);
+  --shadow-lg: 0 8px 24px rgb(0 0 0 / 16%);
+  --shadow-soft: 0 0 20px 3px rgb(0 0 0 / 7%);
+  --shadow-halo: 0 0 10px rgb(0 0 0 / 25%);
+
+  /* ---------- camadas ---------- */
+  --z-below: -1;
+  --z-base: 1;
+  --z-raised: 10;
+  --z-sticky: 20;
+  --z-header: 100;
+  --z-consent: 200;
+  --z-modal: 1000;
+
+  /* ---------- movimento ---------- */
+  --duration-instant: 100ms;
+  --duration-fast: 200ms;
+  --duration-base: 300ms;
+  --duration-slow: 500ms;
+  --easing-standard: ease;
+  --easing-in-out: ease-in-out;
+  --easing-linear: linear;
+
+  /* ---------- direção ---------- */
+
+  /* 1 em ltr, -1 em rtl: multiplica deslocamentos de transform e espelha ícones
+     direcionais com `transform: scaleX(var(--dir-sign))`. */
+  --dir-sign: 1;
+}
+
+[dir="rtl"] {
+  --dir-sign: -1;
+}
+
+[dir="ltr"] {
+  --dir-sign: 1;
+}
+
+/*
+ * Breakpoints do portal, para @media mobile-first (custom properties não funcionam
+ * dentro de @media):
+ *   (width >= 511px)   acima do mobileSmall
+ *   (width >= 768px)   tablet
+ *   (width >= 1024px)  tablet grande
+ *   (width >= 1200px)  desktop
+ *   (width >= 1513px)  widescreen: a grade para de crescer em 1512px
+ */
+@media (width >= 768px) {
+  :root {
+    --grid-margin: var(--space-48);
+    --grid-gutter: var(--space-24);
+  }
+}
+
+@media (width >= 1024px) {
+  :root {
+    --grid-gutter: var(--space-32);
+  }
+}
+
+@media (width >= 1200px) {
+  :root {
+    --grid-margin: var(--space-96);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-instant: 0ms;
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+  }
+}
+
+/* fallback métrico do Inter 3.x (o do portal) sobre Arial, calibrado no Chrome: mesma
+   largura de linha e mesma entrelinha, para o texto não pular quando o Inter chega */
+@font-face {
+  font-family: inter-fallback;
+  size-adjust: 105.5%;
+  ascent-override: 91.82%;
+  descent-override: 22.89%;
+  line-gap-override: 0%;
+  src: local('Arial');
+}

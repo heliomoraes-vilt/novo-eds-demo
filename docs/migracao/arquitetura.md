@@ -65,7 +65,9 @@ Ondas:
    `build:json`; conectar o repo ao author; Playwright e `test/serve.mjs`; grade e tokens do
    portal, com as cores e os ícones primeiro (`colors` e `Icon()` estão entre os nós mais
    ligados do grafo da origem); placeholders; `header` e `footer`. O `insper-eds` já fez cada um desses passos e
-   serve de referência (`docs/porte-aem-eds.md`, `scripts/block-fields.js`).
+   serve de referência (`docs/porte-aem-eds.md`, `scripts/block-fields.js`). Os tokens
+   já estão aqui ([design system](../design-system/README.md)); falta aplicá-los à base
+   do site.
 2. **Ondas por template.** O inventário do pacote (`inventario.py`) diz quais blocos cada
    template usa. A ordem é a de páginas destravadas por bloco portado. O plano vivo é o
    [inventário de componentes](inventario-componentes.md): os 60 componentes do portal em

@@ -23,3 +23,4 @@ Edge Delivery Services. Read a block first. Omissions are in the repo or known.
 
 ## Migration
 - Porting a component, page or template from the AEM SPA portal (`new-portal`): read `docs/migracao/arquitetura.md` first.
+- Block CSS: tokens from `styles/tokens.css`, rem, logical properties. Rules and portal → token map: `docs/design-system/README.md`.

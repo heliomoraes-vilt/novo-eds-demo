@@ -53,8 +53,8 @@ aprovado.
 
 | Item | Origem | Linhas | Status |
 | --- | --- | --- | --- |
-| Tokens e grade do portal | `_variables.styled.ts` + `_grid.style.ts` | 170 | 🟡 grade de 1512px com recuo 24/48/96px só no `share` |
-| Fontes (`.woff2`) | `base/fonts/` | — | ⬜ |
+| Tokens e grade do portal | `_variables.styled.ts` + `_grid.style.ts` | 170 | 🔵 `styles/tokens.css` e [design system](../design-system/README.md) neste repo (03/12/2026); falta aplicar na base do site e nos blocos |
+| Fontes (`.woff2`) | `base/fonts/` | — | 🔵 Inter e Playfair Display neste repo; GT Ultra Fine e Acumin aguardam a licença para a web |
 | Primitivas compartilhadas | `MicroComponents/` (Buttons, Headings, Skeleton, CampaignTag…) | 2.490 | ⬜ portadas conforme os blocos pedirem |
 | Ícones | `Icon/Icon.tsx` | 1.510 | ⬜ SVG sob demanda; hoje inline em cada bloco |
 | Placeholders | — | — | 🟡 `scripts/placeholders.js` com fallback; a planilha no author ainda não existe |

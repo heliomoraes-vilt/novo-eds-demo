@@ -1,3 +1,19 @@
 {
-  "extends": ["stylelint-config-standard"]
+  "extends": ["stylelint-config-standard"],
+  "rules": {
+    "property-disallowed-list": [
+      ["/^(margin|padding|border)-(left|right)/", "/^border-(top|bottom)-(left|right)-radius$/", "left", "right"],
+      {
+        "severity": "warning",
+        "message": "Use a propriedade lógica (inline/block, start/end) para o layout espelhar em RTL. Ver docs/design-system/README.md."
+      }
+    ],
+    "declaration-property-value-disallowed-list": [
+      { "/^(text-align|float|clear)$/": ["left", "right"] },
+      {
+        "severity": "warning",
+        "message": "Use start/end (inline-start/inline-end em float e clear) para o layout espelhar em RTL."
+      }
+    ]
+  }
 }

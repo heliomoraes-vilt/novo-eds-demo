@@ -161,11 +161,20 @@ Exemplos no repo: `blocks/hero/` (campos + `hero-cta`), `blocks/accordion/`.
 
 ## Tema e tokens
 
-O site tem tema claro/escuro (`prefers-color-scheme` + `html[data-theme]`). Cores de
-**texto e fundo** usam os tokens com o valor do portal como fallback:
-`color: var(--text-color, #000)`, `background-color: var(--background-color, #fff)`.
-Cores de marca (vermelho `#E50505`, ativo `#C7321F`, cores das redes) ficam fixas.
-Ícone preto fixo vira `fill="currentColor"`, ou some no escuro.
+**Repo com o design system** (`styles/tokens.css`, como o `novo-eds-demo`): o CSS do
+bloco usa os tokens semânticos (`--color-text-muted`, `font: var(--type-body-lg)`,
+`--space-md`, `--grid-margin`), medidas em rem e propriedades lógicas. A tabela
+`colors.<nome>` → token, os estilos de texto e os breakpoints estão em
+`docs/design-system/README.md`; a medida em px da `referencia.md` dá o primitivo direto
+(`24px` → `--space-24`).
+
+**Repo sem o design system** (o `insper-eds` hoje): o site tem tema claro/escuro
+(`prefers-color-scheme` + `html[data-theme]`). Cores de **texto e fundo** usam os
+tokens com o valor do portal como fallback: `color: var(--text-color, #000)`,
+`background-color: var(--background-color, #fff)`. Cores de marca (vermelho `#E50505`,
+ativo `#C7321F`, cores das redes) ficam fixas.
+
+Nos dois casos, ícone preto fixo vira `fill="currentColor"`, ou some no escuro.
 
 ## Placeholders
 

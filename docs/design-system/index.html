@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Design system do portal Insper: tokens</title>
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/fonts.css">
+  <link rel="stylesheet" href="/docs/design-system/showcase.css">
+  <script type="module" src="/docs/design-system/showcase.js"></script>
+</head>
+<body>
+  <header class="ds-header">
+    <p class="ds-kicker">Design system</p>
+    <h1>Portal Insper: tokens</h1>
+    <p class="ds-lead">
+      Cada amostra vem de <code>/styles/tokens.css</code>, lido por esta página. Regras de uso
+      e a origem dos valores: <code>docs/design-system/README.md</code>.
+    </p>
+    <button type="button" class="ds-dir-toggle" aria-pressed="false">Ver em RTL</button>
+  </header>
+
+  <nav class="ds-nav" aria-label="Seções">
+    <a href="#cores">Cores</a>
+    <a href="#texto">Texto</a>
+    <a href="#espaco">Espaçamento</a>
+    <a href="#grade">Grade</a>
+    <a href="#forma">Forma</a>
+    <a href="#camadas">Camadas e movimento</a>
+    <a href="#direcao">Direção</a>
+  </nav>
+
+  <main>
+    <section id="cores">
+      <h2>Cores</h2>
+      <h3>Primitivos</h3>
+      <div class="ds-swatches" data-group="color-primitive"></div>
+      <h3>Semânticos</h3>
+      <div class="ds-swatches" data-group="color-semantic"></div>
+    </section>
+
+    <section id="texto">
+      <h2>Estilos de texto</h2>
+      <div class="ds-specimens" data-group="type"></div>
+      <h3>Tamanhos</h3>
+      <div class="ds-specimens" data-group="font-size"></div>
+      <h3>Famílias, pesos e entrelinhas</h3>
+      <div data-group="font-other"></div>
+    </section>
+
+    <section id="espaco">
+      <h2>Espaçamento</h2>
+      <div class="ds-bars" data-group="space"></div>
+    </section>
+
+    <section id="grade">
+      <h2>Grade</h2>
+      <p>Valores na largura atual da janela. Redimensione para ver margem e gutter mudarem.</p>
+      <div data-group="grid"></div>
+      <div class="ds-grid-demo" aria-hidden="true">
+        <div></div><div></div><div></div><div></div>
+      </div>
+    </section>
+
+    <section id="forma">
+      <h2>Raios, bordas e sombras</h2>
+      <div class="ds-boxes" data-group="radius"></div>
+      <div class="ds-boxes" data-group="shadow"></div>
+      <div data-group="border"></div>
+    </section>
+
+    <section id="camadas">
+      <h2>Camadas e movimento</h2>
+      <div data-group="z"></div>
+      <div data-group="motion"></div>
+    </section>
+
+    <section id="direcao">
+      <h2>Direção</h2>
+      <p>
+        O cartão abaixo usa só propriedades lógicas e <code>--dir-sign</code>. Em RTL, a borda,
+        o recuo, o alinhamento e a seta trocam de lado sem nenhuma regra extra.
+      </p>
+      <article class="ds-rtl-card">
+        <p class="ds-kicker">Graduação</p>
+        <h3>Processo seletivo</h3>
+        <p>Inscrições abertas para o próximo semestre.</p>
+        <a href="#direcao">
+          Saiba mais
+          <svg class="ds-arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+            <path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2"/>
+          </svg>
+        </a>
+        <div class="ds-progress" role="progressbar" aria-label="Etapa 2 de 4" aria-valuenow="2" aria-valuemin="1" aria-valuemax="4">
+          <span></span>
+        </div>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
