@@ -51,8 +51,10 @@ como pronto.
 
 A migração anda em duas unidades, cada uma com a sua skill Insper:
 
-- **Bloco**: um componente do portal vira um bloco (`insper-aem-to-eds`). Fase 1 é visual,
-  sem autoria; Fase 2 traz os campos do diálogo quando uma página precisa deles.
+- **Bloco**: um componente do portal vira um bloco (`insper-aem-to-eds`, versionada em
+  `.claude/skills/` deste repo). Fase 1 é visual, sem autoria; Fase 2 traz os campos do
+  diálogo quando uma página precisa deles. Cada porte parte do bloco já portado mais
+  parecido.
 - **Template**: as páginas de um template são convertidas em lote a partir do pacote de
   conteúdo (`insper-aem-page-to-eds`), só com blocos já portados.
 
@@ -66,7 +68,8 @@ Ondas:
    serve de referência (`docs/porte-aem-eds.md`, `scripts/block-fields.js`).
 2. **Ondas por template.** O inventário do pacote (`inventario.py`) diz quais blocos cada
    template usa. A ordem é a de páginas destravadas por bloco portado. O plano vivo é o
-   `new-portal/.docs-internos/eds-port-poc/PLANO-DE-PORTE.md`.
+   [inventário de componentes](inventario-componentes.md): os 60 componentes do portal em
+   32 blocos, com o tamanho e o status de cada um.
 3. **Corte.** Redirects, `sitemap`, `robots`, metadados de SEO, analytics (hoje
    AppMeasurement, carregado no `delayed.js`), congelamento de conteúdo e carga do delta.
 
@@ -107,7 +110,7 @@ não há pacote de conteúdo; o conteúdo que vai ao author sai do conversor.
 
 | # | Decisão | Recomendação |
 | --- | --- | --- |
-| 1 | **Repo de destino.** As skills `insper-aem-to-eds` e `insper-aem-page-to-eds` exigem uma sessão no `insper-eds`. Ou este repo vira o destino e as skills ganham o repo como parâmetro, ou a migração segue no `insper-eds` e este repo fica como demo. | Decidir antes da Onda 0 |
+| 1 | **Repo de destino.** Metade decidida em 03/12/2026: a `insper-aem-to-eds` aceita qualquer repo EDS xwalk da migração (o `insper-eds` hoje, este repo depois da Onda 0) e está versionada aqui. Falta a `insper-aem-page-to-eds`, que ainda exige uma sessão no `insper-eds` e só existe em `~/.claude/skills/` de quem a mantém. | Versionar a `insper-aem-page-to-eds` do mesmo jeito |
 | 2 | **Convivência.** Corte único ou por caminho, com a CDN mandando as rotas migradas ao EDS e o resto ao AEM. | Por caminho, template a template |
 | 3 | **Configuração do site.** `fstab.yaml` (como o `insper-eds`) ou serviço de configuração em `tools.aem.live` (o `AGENTS.md` dá o `fstab.yaml` como aposentado). | Serviço de configuração |
 | 4 | **Content Fragments.** Ler no browser por consulta persistida publicada, ou levar os valores para campos do bloco. | Por bloco, na entrevista do porte |

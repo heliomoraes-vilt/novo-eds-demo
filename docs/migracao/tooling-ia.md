@@ -13,7 +13,8 @@ quando usar cada peça. Versões conferidas em 03/12/2026.
 | MCP do AEM | Ler (e, com confirmação, escrever) no author | projeto | `.mcp.json` e `permissions` em `.claude/settings.json` |
 | Graphify CLI (`graphifyy` no PyPI, 0.9.125) | Grafo de conhecimento do código | máquina | `uv tool`, em `~/.local/bin/graphify` |
 | Graphify skill e hooks | `/graphify` e lembrete de consultar o grafo antes de buscar | projeto | `.claude/skills/graphify/`, hooks em `.claude/settings.json`, seção no `CLAUDE.md` e `.claude/CLAUDE.md` |
-| Skills `insper-*` | Fluxo de porte do time e gates do portal | máquina | `~/.claude/skills/` |
+| Skill `insper-aem-to-eds` | Porte de um componente para um bloco | projeto | `.claude/skills/insper-aem-to-eds/` |
+| Demais skills `insper-*` | Porte de páginas e gates do portal | máquina e `new-portal` | `~/.claude/skills/`, `new-portal/.claude/skills/` |
 
 ## Primeira vez numa máquina
 
@@ -55,9 +56,16 @@ quando usar cada peça. Versões conferidas em 03/12/2026.
    na sessão e autenticar o `aem` com o Adobe ID, escolhendo a organização IMS do
    Insper. Fazer o mesmo com o `figma`. Quem já tem o conector Figma ligado no claude.ai
    vê as ferramentas do Figma duas vezes: desligar um dos dois.
-4. Skills Insper: as de gate do portal estão versionadas em `new-portal/.claude/skills/`.
-   `insper-aem-to-eds` e `insper-aem-page-to-eds` hoje só existem em `~/.claude/skills/`
-   de quem as mantém; versioná-las depende da decisão 1 da [arquitetura](arquitetura.md#decisões-em-aberto).
+4. Skills Insper:
+   - `insper-aem-to-eds` vem com este repo. Numa sessão aberta em outro repo de destino
+     (o `insper-eds`), adicionar este repo à sessão: as skills de `.claude/skills/` de uma
+     pasta adicionada também carregam, e o [inventário](inventario-componentes.md) fica
+     acessível.
+   - Quem tem uma cópia pessoal em `~/.claude/skills/insper-aem-to-eds` precisa tirá-la de
+     lá: a skill pessoal tem precedência sobre a do projeto e esconderia a versionada.
+   - As de gate do portal estão versionadas em `new-portal/.claude/skills/`.
+     `insper-aem-page-to-eds` ainda só existe em `~/.claude/skills/` de quem a mantém
+     (decisão 1 da [arquitetura](arquitetura.md#decisões-em-aberto)).
 5. Conferir:
 
    ```powershell
@@ -144,7 +152,7 @@ não gravam no author.
 
 | Skill | Uso na migração |
 | --- | --- |
-| `insper-aem-to-eds` | Porte de um bloco, com medição em PROD pelo Claude in Chrome |
+| `insper-aem-to-eds` | Porte de um bloco a partir do bloco já portado mais parecido, com medição em PROD pelo Claude in Chrome; lê e atualiza o [inventário](inventario-componentes.md) |
 | `insper-aem-page-to-eds` | Porte das páginas de um template a partir do pacote de conteúdo |
 | `insper-component-showcase` | Autorar no author local do portal os estados que PROD não exercita, para medir a referência |
 | `insper-code-review`, `insper-dod-check`, `insper-generate-tests`, `insper-deploy-*`, `insper-doctor`, `insper-task-from-pdf`, `insper-spec-from-task`, `insper-internal-task` | No `new-portal` (Artemis, Maven, Cloud Manager), quando o porte gera mudança ou tarefa no portal |
